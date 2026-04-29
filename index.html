@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Dear Rathi 💎</title>
+
+<style>
+body{
+margin:0;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+overflow:hidden;
+font-family:Georgia,serif;
+background:radial-gradient(circle at top,#2d0b45,#12001f,#000);
+}
+
+/* optimized sparkles */
+.sparkle{
+position:absolute;
+color:#ffd700;
+opacity:.8;
+animation:float 12s linear infinite;
+}
+
+@keyframes float{
+from{
+transform:translateY(100vh) scale(.8);
+}
+to{
+transform:translateY(-20vh) scale(1.3);
+opacity:0;
+}
+}
+
+/* luxury card */
+.card{
+width:82%;
+max-width:430px;
+padding:35px;
+
+border:2px solid rgba(255,215,0,.45);
+border-radius:30px;
+
+background:rgba(20,20,20,.35);
+backdrop-filter:blur(18px);
+
+box-shadow:
+0 0 25px rgba(255,215,0,.25),
+0 0 60px rgba(255,215,0,.12);
+
+text-align:center;
+color:#fff8dc;
+}
+
+/* title */
+h1{
+margin-top:0;
+font-size:34px;
+color:#ffd700;
+letter-spacing:2px;
+text-shadow:0 0 15px #ffd700;
+}
+
+/* button */
+button{
+background:linear-gradient(45deg,#d4af37,#ffd700);
+border:none;
+padding:14px 34px;
+border-radius:40px;
+font-size:22px;
+font-weight:bold;
+cursor:pointer;
+box-shadow:0 0 20px rgba(255,215,0,.5);
+}
+
+#text{
+margin-top:22px;
+font-size:20px;
+line-height:1.9;
+white-space:pre-line;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<h1>Dear Rathi 💎</h1>
+
+<button onclick="startMessage()">
+Open Message 💐
+</button>
+
+<div id="text"></div>
+
+</div>
+
+<script>
+
+const msg=`Dear Rathi 💎
+
+Hey hiii nga 🫶🏻
+
+Hope your preparation is going well 😁
+Sorry for disturbing you 😅
+
+Don't stress...
+Just stay calm and casually attend the exams ✨💐
+
+And all the best nga 💐😅😁😜
+
+Exam nalla pannunga.
+
+Hope you clear it in your very first attempt 😁
+
+Best wishes,
+Ajay 😁
+
+Tattaahh...
+
+Go go study well 😁`;
+
+let i=0;
+
+function startMessage(){
+document.querySelector("button").style.display="none";
+typeWriter();
+createSparkles();
+}
+
+function typeWriter(){
+if(i<msg.length){
+document.getElementById("text").innerHTML+=msg.charAt(i);
+i++;
+setTimeout(typeWriter,30);
+}
+}
+
+function createSparkles(){
+
+let count=0;
+
+const interval=setInterval(()=>{
+
+if(count>=18){
+clearInterval(interval);
+return;
+}
+
+let s=document.createElement("div");
+
+s.innerHTML="✦";
+s.className="sparkle";
+
+s.style.left=Math.random()*100+"vw";
+s.style.fontSize=(Math.random()*8+12)+"px";
+
+document.body.appendChild(s);
+
+setTimeout(()=>{
+s.remove();
+},5000);
+
+count++;
+
+},1200);
+
+}
+
+</script>
+
+</body>
+</html>
